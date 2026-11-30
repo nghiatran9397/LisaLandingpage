@@ -427,31 +427,65 @@
         /* --- FOOTER ĐỒNG NHẤT 100% CÙNG MẪU VỚI INDEX (TONE SUR TONE GRAND LUXURY) --- */
         
         /* --- CHÂN TRANG CHÚC XUÂN HOÀNG KIM (PHƯƠNG ÁN 1) --- */
+        .f-col.brand-col {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            text-align: left !important;
+        }
+        .f-col.brand-col .flogo {
+            display: block !important;
+            margin: 0 0 16px 0 !important;
+            height: 44px !important;
+            width: auto !important;
+            background: transparent !important;
+            border-radius: 0 !important;
+            padding: 0 !important;
+            box-shadow: none !important;
+            border: none !important;
+            filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.35)) !important;
+            transition: transform 0.28s ease;
+        }
+        .f-col.brand-col .flogo:hover {
+            transform: scale(1.04);
+        }
+        .f-brand-desc {
+            color: rgba(255, 242, 220, 0.88) !important;
+            font-size: 13.5px !important;
+            line-height: 1.7 !important;
+            margin: 0 0 14px 0 !important;
+            max-width: 480px !important;
+            text-align: left !important;
+        }
         .f-tet-couplet {
-            color: #fbbf24 !important;
-            font-size: 15px !important;
-            font-weight: 800 !important;
-            letter-spacing: 0.02em !important;
-            margin: 0 0 10px 0 !important;
-            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4) !important;
             display: inline-flex !important;
             align-items: center !important;
             gap: 6px !important;
+            background: rgba(245, 158, 11, 0.16) !important;
+            border: 1px solid rgba(245, 158, 11, 0.35) !important;
+            color: #fbbf24 !important;
+            padding: 5px 14px !important;
+            border-radius: 99px !important;
+            font-size: 12.5px !important;
+            font-weight: 700 !important;
+            margin: 0 0 12px 0 !important;
+            letter-spacing: 0.02em !important;
+            text-align: left !important;
+            transition: all 0.25s ease !important;
+        }
+        .f-tet-couplet:hover {
+            background: rgba(254, 215, 170, 0.28) !important;
+            border-color: #fb923c !important;
+            color: #ffffff !important;
         }
         .f-tet-blessing-text {
             color: #fff2dc !important;
-            font-size: 14px !important;
+            font-size: 13.5px !important;
             line-height: 1.75 !important;
-            margin: 0 0 10px 0 !important;
+            margin: 0 !important;
             font-style: italic !important;
             max-width: 480px !important;
-        }
-        .f-brand-sub {
-            color: rgba(255, 242, 220, 0.72) !important;
-            font-size: 12.5px !important;
-            line-height: 1.6 !important;
-            margin: 0 !important;
-            max-width: 460px !important;
+            text-align: left !important;
         }
         .f-more-link {
             display: inline-flex !important;
@@ -5399,13 +5433,12 @@
                 <!-- Cột 1: Thông điệp Chúc Xuân & Tri ân Lisa Food -->
                 <div class="f-col brand-col">
                     <img class="flogo" src="../images/logo.webp" alt="Lisa Food">
+                    <p class="f-brand-desc">
+                        Mỗi hộp quà Tết trao đi là một tấm chân tình kết tinh từ di sản truyền thống và chuẩn mực an toàn thực phẩm quốc tế ISO 22000.
+                    </p>
                     <div class="f-tet-couplet">🧧 Xuân Khởi Sắc Hoàng Kim · Vạn Lộc Trao Tri Kỷ</div>
                     <p class="f-tet-blessing-text">
-                        Lisa Food kính chúc Quý Doanh nghiệp, Quý Đối tác và Gia quyến một mùa Tết 2027 vạn sự hanh thông,
-                        an khang thịnh vượng, khởi niên đắc lộc và đong đầy phúc khí.
-                    </p>
-                    <p class="f-brand-sub">
-                        Mỗi hộp quà Tết trao đi là một tấm chân tình kết tinh từ di sản truyền thống và chuẩn mực an toàn thực phẩm quốc tế ISO 22000.
+                        Lisa Food kính chúc Quý Doanh nghiệp, Quý Đối tác và Gia quyến một mùa Tết 2027 vạn sự hanh thông, an khang thịnh vượng, khởi niên đắc lộc và đong đầy phúc khí.
                     </p>
                 </div>
 

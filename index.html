@@ -1788,6 +1788,136 @@
             font-weight: 700;
         }
 
+        /* --- LƯỚI ẢNH THÀNH PHẦN TRỰC QUAN TRONG POPUP HAMPER (CÁCH 1) --- */
+        .lb-ing-section {
+            margin-bottom: 14px;
+        }
+
+        .lb-ing-heading {
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #8B0000;
+            margin: 0 0 8px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .lb-ing-hint {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: none;
+            letter-spacing: 0;
+            color: #b45309;
+        }
+
+        .lb-ing-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+
+        .lb-ing-tile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 10px;
+            border-radius: 12px;
+            background: #fffdf9;
+            border: 1.5px solid #eadcc6;
+            cursor: pointer;
+            text-align: left;
+            font-family: inherit;
+            transition: all 0.2s ease;
+        }
+
+        .lb-ing-tile:hover {
+            border-color: #d4a017;
+            background: #fff9ee;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(180, 83, 9, 0.1);
+        }
+
+        .lb-ing-tile.active {
+            border-color: #8B0000;
+            background: #fff5e6;
+            box-shadow: 0 0 0 2px rgba(212, 160, 23, 0.28);
+        }
+
+        .lb-ing-tile img {
+            width: 44px;
+            height: 44px;
+            border-radius: 9px;
+            object-fit: cover;
+            flex-shrink: 0;
+            border: 1px solid rgba(212, 160, 23, 0.35);
+            background: #fff;
+        }
+
+        .lb-ing-meta {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .lb-ing-name {
+            display: block;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #2b1810;
+            line-height: 1.25;
+            margin-bottom: 2px;
+        }
+
+        .lb-ing-sub {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            color: #b45309;
+        }
+
+        .lb-preview-bar {
+            margin-top: 10px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 8px 12px;
+            border-radius: 10px;
+            background: #fff8eb;
+            border: 1px solid #e6c687;
+            font-size: 12px;
+            color: #5c3a1e;
+        }
+
+        .lb-preview-bar b {
+            color: #8B0000;
+        }
+
+        .lb-preview-reset {
+            border: 1px solid #d4a017;
+            background: #ffffff;
+            color: #8B0000;
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 99px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.15s ease;
+        }
+
+        .lb-preview-reset:hover {
+            background: #8B0000;
+            color: #ffffff;
+            border-color: #8B0000;
+        }
+
         .lb-detail-row {
             display: flex;
             align-items: flex-start;
@@ -1987,6 +2117,15 @@
             .lb-btn-add {
                 width: 100%;
                 flex: none;
+            }
+
+            .lb-ing-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .lb-preview-bar {
+                flex-wrap: wrap;
+                gap: 6px;
             }
 
             /* ẨN TOÀN BỘ NÚT CHUYỂN ẢNH TRÊN MOBILE ĐỂ KHÔNG CHE HÌNH VÀ TĂNG TÍNH THẨM MỸ */
@@ -8115,6 +8254,7 @@
                         <span class="lb-zoom-hint-text">Rê chuột để soi chi tiết • Bấm xem ảnh to full HD</span>
                     </button>
                 </div>
+                <div class="lb-preview-bar" id="lbPreviewBar" style="display: none;"></div>
                 <div class="lb-thumbs-row" id="lbThumbsRow"></div>
             </div>
 
@@ -8224,6 +8364,28 @@
                 "badge": "🎁 BỘ SƯU TẬP HAMPER TẾT 2027",
                 "title": "Happy New Year",
                 "price": "590.000đ",
+                "visualIngredients": [
+                    {
+                        "title": "Hạt điều rang muối",
+                        "weight": "250g",
+                        "img": "images/hat-dieu-rang-muoi-250g.webp"
+                    },
+                    {
+                        "title": "Hạt Macca sấy",
+                        "weight": "250g",
+                        "img": "images/hat-macca-say-250g.webp"
+                    },
+                    {
+                        "title": "Khô gà lá chanh",
+                        "weight": "100g",
+                        "img": "images/kho-ga-la-chanh-100g.webp"
+                    },
+                    {
+                        "title": "Nho khô Chile",
+                        "weight": "250g",
+                        "img": "images/nho-kho-250g.webp"
+                    }
+                ],
                 "description": [
                     "Happy New Year - Khởi đầu rực rỡ, vạn sự hanh thông",
                     "Hộp quà Tết cao cấp Lisa Food được thiết kế trang trọng, kết hợp hài hòa giữa nông sản thượng hạng thuần Việt và phong vị Tết hiện đại. Mỗi sản phẩm bên trong đều được tuyển chọn nghiêm ngặt từ quy chuẩn nhà máy ISO 22000, gửi gắm trọn vẹn lời chúc khởi niên đắc lộc, vạn sự hanh thông đến đối tác và gia đình."
@@ -9282,14 +9444,28 @@
             var lb = document.getElementById("imgLightbox");
             if (!lb || !imgList || imgList.length === 0) return;
 
-            currentAlbum = imgList;
-            currentAlbumIdx = 0;
-
             // Nhận diện sản phẩm dựa theo đường dẫn file ảnh chính (imgList[0])
             var mainImgSrc = (imgList && imgList.length > 0) ? imgList[0] : "";
             var productDetail = productDetailsByImage[mainImgSrc] ||
                 productDetailsByImage[mainImgSrc.replace(/\.webp$/i, '.png')] ||
                 productDetailsByImage[mainImgSrc.replace(/\.png$/i, '.webp')];
+
+            var visualIngredients = (productDetail && Array.isArray(productDetail.visualIngredients) && productDetail.visualIngredients.length > 0)
+                ? productDetail.visualIngredients
+                : null;
+
+            var effectiveAlbum = imgList.slice();
+            var visualIngredientMap = {};
+            if (visualIngredients) {
+                visualIngredients.forEach(function (ing) {
+                    var existingIdx = effectiveAlbum.indexOf(ing.img);
+                    var targetIdx = existingIdx !== -1 ? existingIdx : (effectiveAlbum.push(ing.img) - 1);
+                    visualIngredientMap[targetIdx] = ing;
+                });
+            }
+
+            currentAlbum = effectiveAlbum;
+            currentAlbumIdx = 0;
 
             var classicWrap = document.getElementById("lbClassicWrap");
             var productCard = document.getElementById("lbProductCard");
@@ -9310,7 +9486,8 @@
                     priceNum: priceNum,
                     isProduct: true,
                     isHamper: isHamper,
-                    cardEl: cardEl
+                    cardEl: cardEl,
+                    visualIngredientMap: visualIngredients ? visualIngredientMap : null
                 };
 
                 var badgeEl = document.getElementById("lbBadge");
@@ -9338,10 +9515,31 @@
                     descHtml = "<p>" + productDetail.description + "</p>";
                 }
 
+                // Tạo lưới ảnh thành phần trực quan bên trong hộp quà (Cách 1)
+                var ingHtml = "";
+                if (visualIngredients) {
+                    var tiles = visualIngredients.map(function (ing) {
+                        var albumIdx = effectiveAlbum.indexOf(ing.img);
+                        return '<button type="button" class="lb-ing-tile" data-album-idx="' + albumIdx + '" onclick="toggleIngredientInLightbox(' + albumIdx + ', event)">' +
+                            '<img src="' + ing.img + '" alt="' + escapeHtml(ing.title) + '">' +
+                            '<span class="lb-ing-meta">' +
+                                '<span class="lb-ing-name">' + escapeHtml(ing.title) + '</span>' +
+                                '<span class="lb-ing-sub">' + escapeHtml(ing.weight || '') + ' • 👁 Xem ảnh</span>' +
+                            '</span>' +
+                        '</button>';
+                    }).join("");
+                    ingHtml = '<div class="lb-ing-section">' +
+                        '<div class="lb-ing-heading"><span>Thành phần tuyển chọn bên trong</span><span class="lb-ing-hint">Chạm từng món xem ảnh</span></div>' +
+                        '<div class="lb-ing-grid">' + tiles + '</div>' +
+                    '</div>';
+                }
+
                 // Tạo HTML cho khung thành phần & thông tin pháp lý
                 var specsHtml = "";
                 if (Array.isArray(productDetail.specs)) {
-                    specsHtml = productDetail.specs.map(function (s) {
+                    specsHtml = productDetail.specs.filter(function (s) {
+                        return !(visualIngredients && s.label && s.label.indexOf("Thành phần") !== -1);
+                    }).map(function (s) {
                         return '<div class="lb-spec-item"><b>' + s.label + '</b> ' + s.value + '</div>';
                     }).join("");
                 }
@@ -9349,6 +9547,7 @@
                 if (detailsBox) {
                     detailsBox.innerHTML =
                         (descHtml ? '<div class="lb-desc-text">' + descHtml + '</div>' : '') +
+                        ingHtml +
                         (specsHtml ? '<div class="lb-specs-table">' + specsHtml + '</div>' : '');
                 }
 
@@ -9387,14 +9586,23 @@
                 if (cap) cap.textContent = title;
             }
 
-            // Tải trước toàn bộ ảnh trong album
-            imgList.forEach(function (url) {
+            // Tải trước toàn bộ ảnh trong album (gồm cả ảnh thành phần nếu có)
+            effectiveAlbum.forEach(function (url) {
                 preloadImgUrl(url);
             });
 
             updateLightboxView();
             lb.classList.add("active");
             document.body.style.overflow = "hidden";
+        }
+
+        function toggleIngredientInLightbox(idx, e) {
+            if (e) e.stopPropagation();
+            if (currentAlbumIdx === idx) {
+                selectLightboxImage(0);
+            } else {
+                selectLightboxImage(idx);
+            }
         }
 
         function selectLightboxImage(idx) {
@@ -9422,12 +9630,13 @@
 
             var btn = document.getElementById("lbBtnAdd");
             var btnText = document.getElementById("lbBtnAddText");
+            var defaultBtnLabel = (currentProduct && currentProduct.isHamper) ? "Chọn mẫu này vào dự toán" : "Chọn vào danh sách báo giá";
             if (btn && btnText) {
                 btn.classList.add("added");
                 btnText.textContent = "✓ Đã thêm (" + qty + ") vào dự toán!";
                 setTimeout(function () {
                     btn.classList.remove("added");
-                    btnText.textContent = "Chọn vào danh sách báo giá";
+                    btnText.textContent = defaultBtnLabel;
                 }, 1800);
             }
         }
@@ -9451,6 +9660,7 @@
                 var prevBtn = document.getElementById("lbPrev");
                 var nextBtn = document.getElementById("lbNext");
                 var spinner = document.getElementById("lbSpinner");
+                var previewBar = document.getElementById("lbPreviewBar");
 
                 if (currentAlbum.length > 1) {
                     if (counter) {
@@ -9470,6 +9680,26 @@
                     if (idx === currentAlbumIdx) th.classList.add("active");
                     else th.classList.remove("active");
                 });
+
+                var ingTiles = document.querySelectorAll(".lb-ing-tile");
+                ingTiles.forEach(function (tile) {
+                    var tileIdx = parseInt(tile.getAttribute("data-album-idx"), 10);
+                    if (tileIdx === currentAlbumIdx) tile.classList.add("active");
+                    else tile.classList.remove("active");
+                });
+
+                if (previewBar) {
+                    var matchedIng = (currentProduct.visualIngredientMap && currentAlbumIdx > 0)
+                        ? currentProduct.visualIngredientMap[currentAlbumIdx]
+                        : null;
+                    if (matchedIng) {
+                        previewBar.innerHTML = '<span>Đang xem: <b>' + escapeHtml(matchedIng.title) + ' (' + escapeHtml(matchedIng.weight || '') + ')</b></span>' +
+                            '<button type="button" class="lb-preview-reset" onclick="selectLightboxImage(0)">← Ảnh tổng thể hộp</button>';
+                        previewBar.style.display = "flex";
+                    } else {
+                        previewBar.style.display = "none";
+                    }
+                }
 
                 bindImageLoading(img, spinner, targetSrc);
             } else {
